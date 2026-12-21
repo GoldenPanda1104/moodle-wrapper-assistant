@@ -3,3 +3,6 @@ __pycache__/
 .env
 .venv/
 postgres_data/
+
+# Synced Moodle data (personal)
+backend/app/modules/moodle/data/

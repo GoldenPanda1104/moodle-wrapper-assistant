@@ -6,8 +6,8 @@ Esta guía detalla el proceso completo para desplegar Moodle Wrapper Assistant e
 
 1. **Servidor con Dokploy instalado**
 2. **Dominios configurados** apuntando a tu servidor:
-   - Frontend: `study.suantechs.com` (o tu dominio)
-   - Backend: `api-study.suantechs.com` (o tu dominio)
+   - Frontend: `study.example.com` (o tu dominio)
+   - Backend: `api-study.example.com` (o tu dominio)
 3. **Puertos abiertos**: 80 (HTTP) y 443 (HTTPS)
 4. **Traefik configurado** en Dokploy (viene por defecto)
 
@@ -45,8 +45,8 @@ MOODLE_USERNAME=tu-usuario
 MOODLE_PASSWORD=tu-password
 
 # Traefik/Dokploy (IMPORTANTE - Ajustar tus dominios)
-FRONTEND_DOMAIN=study.suantechs.com
-BACKEND_DOMAIN=api-study.suantechs.com
+FRONTEND_DOMAIN=study.example.com
+BACKEND_DOMAIN=api-study.example.com
 TRAEFIK_CERTRESOLVER=letsencrypt
 TRAEFIK_ENABLE_FRONTEND=true
 TRAEFIK_ENABLE_BACKEND=true
@@ -108,13 +108,13 @@ Si prefieres configurar dominios manualmente:
    ```
 2. Ve a la pestaña **Domains** en Dokploy
 3. Añade el dominio del frontend:
-   - **Domain**: `study.suantechs.com`
+   - **Domain**: `study.example.com`
    - **Container Port**: `80`
    - **Service**: `frontend`
    - **HTTPS**: Activado
    - **Certificate**: Let's Encrypt
 4. Añade el dominio del backend (si lo necesitas expuesto):
-   - **Domain**: `api-study.suantechs.com`
+   - **Domain**: `api-study.example.com`
    - **Container Port**: `8000`
    - **Service**: `backend`
    - **HTTPS**: Activado
@@ -159,16 +159,16 @@ Deberías ver 3 contenedores:
 
 ```bash
 # Backend
-curl https://api-study.suantechs.com/health
+curl https://api-study.example.com/health
 
 # Frontend
-curl https://study.suantechs.com/
+curl https://study.example.com/
 ```
 
 #### Verificar certificados SSL
 
 ```bash
-curl -vI https://study.suantechs.com 2>&1 | grep -i "SSL certificate"
+curl -vI https://study.example.com 2>&1 | grep -i "SSL certificate"
 ```
 
 Deberías ver el certificado de Let's Encrypt.
@@ -206,7 +206,7 @@ Deberías ver el certificado de Let's Encrypt.
 **Solución:**
 1. Verifica DNS:
    ```bash
-   dig study.suantechs.com
+   dig study.example.com
    ```
 2. Verifica que apunte a la IP de tu servidor
 3. Verifica puertos abiertos:
